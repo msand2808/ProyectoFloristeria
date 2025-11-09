@@ -1,0 +1,46 @@
+# Project: Project2
+# Makefile created by Embarcadero Dev-C++ 6.3
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = main.o pedidoArreglo.o conexion.o clienteDAO.o EmpleadoDAO.o EntregaDAO.o PagoDAO.o
+LINKOBJ  = main.o pedidoArreglo.o conexion.o clienteDAO.o EmpleadoDAO.o EntregaDAO.o PagoDAO.o
+LIBS     = -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib" -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/lib" -L"C:/Program Files/MySQL/MySQL Server 8.0/lib" -static-libgcc -lmysql
+INCS     = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include" -I"C:/Program Files/MySQL/MySQL Server 8.0/include"
+CXXINCS  = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include/c++"
+BIN      = FLORISTERIA.exe
+CXXFLAGS = $(CXXINCS) 
+CFLAGS   = $(INCS) 
+DEL      = C:\Program Files (x86)\Embarcadero\Dev-Cpp\devcpp.exe INTERNAL_DEL
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${DEL} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CC) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+main.o: main.c
+	$(CC) -c main.c -o main.o $(CFLAGS)
+
+pedidoArreglo.o: pedidoArreglo.c
+	$(CC) -c pedidoArreglo.c -o pedidoArreglo.o $(CFLAGS)
+
+conexion.o: conexion.c
+	$(CC) -c conexion.c -o conexion.o $(CFLAGS)
+
+clienteDAO.o: clienteDAO.c
+	$(CC) -c clienteDAO.c -o clienteDAO.o $(CFLAGS)
+
+EmpleadoDAO.o: EmpleadoDAO.c
+	$(CC) -c EmpleadoDAO.c -o EmpleadoDAO.o $(CFLAGS)
+
+EntregaDAO.o: EntregaDAO.c
+	$(CC) -c EntregaDAO.c -o EntregaDAO.o $(CFLAGS)
+
+PagoDAO.o: PagoDAO.c
+	$(CC) -c PagoDAO.c -o PagoDAO.o $(CFLAGS)
